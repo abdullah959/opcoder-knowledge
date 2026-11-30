@@ -2,6 +2,21 @@
 
 Newest first. Every shipped version has the facts that can be checked again.
 
+## 2026-11-30 — completeness audit of the copy
+
+- Compared the source skills directory with the published tree file by file: 78 files absent, all
+  accounted for — 54 fonts, 1 PDF, 2 `*.bak`, 1 prebuilt binary, and the 20 memory files that live
+  in the private repository. No skill lost a file it needs.
+- Added `ui-styling/canvas-fonts/` (54 `.ttf` + 27 OFL licences, 5.6 MB) so the canvas designs do
+  not fall back to substitute fonts. Added `01-system/skills/EXCLUDED.md` naming the three
+  deliberate exclusions and what each costs.
+- Fixed two documentation slips found during the audit: the README no longer points at a
+  non-existent `05-memory/` folder, and the map lists the folders in reading order.
+- Checked 239 path references inside the docs; every missing one was a placeholder
+  (`<name>/SKILL.md`), a file inside the app source, or a private memory file — no broken pointer
+  to a file in this repository.
+- Counts cross-checked against the tool that produced them: 32 skills, 10 MCP servers, 5 providers.
+
 ## 2026-11-30 — instructions the app can actually follow
 
 - Added `START-HERE.md` (root): who the agent inside the app is, five non-negotiable rules, the read
