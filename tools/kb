@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# kb — the knowledge base, without GitHub CLI.
+#
+#   kb sync            clone or fast-forward ~/.opcoder/knowledge
+#   kb status          what is here, what is pending, is a token present
+#   kb log "text"      add a dated line to 03-opcoder/worklog.md
+#   kb push            push with a token, or write a patch to the outbox
+#   kb export          always write a patch/bundle to the outbox
+#
+# gh is NOT required. Reading needs nothing but git. Writing needs a token —
+# any write to GitHub does, gh or not. Without one, kb publishes a patch file
+# that a machine with a token can apply.
+set -euo pipefail
+
+KB_URL="${KB_URL:-https://github.com/abdullah959/opcoder-knowledge.git}"
+KB_DIR="${KB_DIR:-$HOME/.opcoder/knowledge}"
+TOKEN_FILE="${TOKEN_FILE:-$HOME/.opcoder/gh-token}"
+OUTBOX="${OUTBOX:-$HOME/.opcoder/outbox}"
+GIT_TIMEOUT="${GIT_TIMEOUT:-30}"
+
+say() { printf '%s\n' "$*"; }
+die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+
+have_git() { command -v git >/dev/null 2>&1; }
+
+token() {
+  [ -s "$TOKEN_FILE" ] || return 1
+  tr -d ' \t\r\n' < "$TOKEN_FILE"
+}
+
+need_repo() {
+  [ -d "$KB_DIR/.git" ] || die "no clone at $KB_DIR — run: kb sync"
+}
+
+cmd_sync() {
+  have_git || die "git is not installed"
+  export GIT_TERMINAL_PROMPT=0
+  mkdir -p "$(dirname "$KB_DIR")"
+  if [ -d "$KB_DIR/.git" ]; then
+    say "fetching $KB_DIR"
+    timeout "$GIT_TIMEOUT" git -C "$KB_DIR" fetch --depth 1 origin main
+    git -C "$KB_DIR" reset --hard FETCH_HEAD
+  else
+    say "cloning into $KB_DIR"
+    timeout "$GIT_TIMEOUT" git clone --depth 1 --branch main "$KB_URL" "$KB_DIR"
+  fi
+  say "at $(git -C "$KB_DIR" log -1 --format='%h %ad %s' --date=short)"
+}
+
+cmd_status() {
+  have_git || die "git is not installed"
+  if [ -d "$KB_DIR/.git" ]; then
+    say "clone:   $KB_DIR"
+    say "head:    $(git -C "$KB_DIR" log -1 --format='%h %ad %s' --date=short)"
+    local dirty
+    dirty=$(git -C "$KB_DIR" status --porcelain | wc -l | tr -d ' ')
+    say "changes: $dirty file(s) not committed"
+  else
+    say "clone:   missing — run: kb sync"
+  fi
+  if token >/dev/null; then say "token:   present ($TOKEN_FILE)"; else say "token:   none (push will write a patch instead)"; fi
+  say "outbox:  $OUTBOX"
+}
+
+cmd_log() {
+  need_repo
+  [ $# -gt 0 ] || die "usage: kb log \"what changed, how it was proved, what is still open\""
+  local text="$*" date file tmp
+  date=$(date -u +%F)
+  file="$KB_DIR/03-opcoder/worklog.md"
+  [ -f "$file" ] || die "worklog missing at $file"
+  tmp=$(mktemp)
+  # insert a new dated section just above the first existing "## " heading
+  awk -v date="$date" -v text="$text" '
+    !done && /^## / {
+      print "## " date " — " text
+      print ""
+      print "- "
+      print ""
+      done = 1
+    }
+    { print }
+    END { if (!done) { print ""; print "## " date " — " text } }
+  ' "$file" > "$tmp"
+  mv "$tmp" "$file"
+  git -C "$KB_DIR" add -A
+  git -C "$KB_DIR" -c user.name=opcoder -c user.email=opcoder@localhost \
+    commit -q -m "worklog: $text" || say "nothing to commit"
+  say "logged: $date — $text"
+  say "finish the entry (the '-' line) with what proved it, then: kb push"
+}
+
+cmd_export() {
+  need_repo
+  mkdir -p "$OUTBOX"
+  local base
+  base="$OUTBOX/knowledge-$(date -u +%Y%m%d-%H%M%S)"
+  if git -C "$KB_DIR" rev-parse --verify -q origin/main >/dev/null; then
+    git -C "$KB_DIR" bundle create "$base.bundle" origin/main..HEAD >/dev/null 2>&1 || true
+  fi
+  git -C "$KB_DIR" format-patch --stdout origin/main..HEAD > "$base.patch" 2>/dev/null || true
+  if [ -s "$base.patch" ]; then say "patch:  $base.patch"; else rm -f "$base.patch"; say "patch:  none (no commits ahead)"; fi
+  [ -s "$base.bundle" ] && say "bundle: $base.bundle" || true
+}
+
+cmd_push() {
+  need_repo
+  if ! token >/dev/null; then
+    say "no token at $TOKEN_FILE — nothing was pushed."
+    cmd_export
+    say ""
+    say "Give the patch above to a machine that has a token, or create one:"
+    say "  GitHub -> Settings -> Developer settings -> Fine-grained tokens"
+    say "  scope: this repository only, permission: Contents = Read and write"
+    say "  then:  printf '%s' 'github_pat_...' > $TOKEN_FILE && chmod 600 $TOKEN_FILE"
+    return 0
+  fi
+  # The token travels in the environment to an askpass helper, never in the URL
+  # and never in argv, so an error message cannot echo it.
+  local askpass
+  askpass=$(mktemp)
+  chmod 700 "$askpass"
+  trap 'rm -f "$askpass"' RETURN
+  printf '#!/bin/sh\nprintf "%%s\\n" "$KB_TOKEN"\n' > "$askpass"
+  KB_TOKEN="$(token)" GIT_ASKPASS="$askpass" GIT_TERMINAL_PROMPT=0 \
+    timeout "$GIT_TIMEOUT" git -C "$KB_DIR" push "https://x-access-token@github.com/abdullah959/opcoder-knowledge.git" HEAD:main
+  say "pushed to main"
+}
+
+case "${1:-}" in
+  sync)   shift; cmd_sync "$@" ;;
+  status) shift; cmd_status "$@" ;;
+  log)    shift; cmd_log "$@" ;;
+  push)   shift; cmd_push "$@" ;;
+  export) shift; cmd_export "$@" ;;
+  *) say "usage: kb {sync|status|log \"text\"|push|export}"; exit 1 ;;
+esac

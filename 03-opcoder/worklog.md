@@ -2,6 +2,26 @@
 
 Newest first. Every shipped version has the facts that can be checked again.
 
+## 2026-11-30 — instructions the app can actually follow
+
+- Added `START-HERE.md` (root): who the agent inside the app is, five non-negotiable rules, the read
+  order, where everything lives, how to reach Termux, and how to close a task. `AGENTS.md` at the
+  root points to it, so any harness finds it first.
+- New `05-playbook/`: `next-tasks.md` (0.3.33 with acceptance criteria), `termux-phone.md` (Termux
+  from the build machine over SSH and from inside the app on `127.0.0.1:8022`, plus every failure
+  mode), `github-without-gh.md`, `skills-index.md` (which of the 32 skills to load, and when).
+- New `tools/kb`: `sync`, `status`, `log`, `push`, `export` in plain bash over `git`. No GitHub CLI.
+  The token, when one exists, goes to an askpass helper — never into a URL, `ps` or an error
+  message; without a token it writes a patch to `~/.opcoder/outbox` instead of failing.
+- Verified locally: `bash -n` clean; `kb sync` cloned the public repo into a clean `HOME`; `kb log`
+  inserted a dated section above the previous entry; `kb push` without a token produced
+  `.patch` + `.bundle`; a deliberately invalid token failed with "Authentication failed" and the
+  token string appeared 0 times in the output; `git ls-remote` through the askpass helper returned
+  `refs/heads/main` for the real repository.
+- Reason for the helper: the app's rootfs has `git` but no `gh`, and the agent inside the app
+  reported it could not publish. Reading never needed a credential; writing needs a token, which
+  `gh` would need too. Nothing here depends on `gh` any more.
+
 ## 2026-11-30 — the system itself published to GitHub
 
 - `abdullah959/opcoder-knowledge` (public) created and pushed: 384 files, 8.6 MB, 32 `SKILL.md`.

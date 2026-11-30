@@ -16,6 +16,8 @@ it while working. The private one is the full record and is only pushed from the
 ## Layout
 
 ```
+START-HERE.md        the one file an agent reads first
+AGENTS.md            short pointer to START-HERE.md
 00-index/            where everything is
 01-system/           the agent's own equipment: profile, tools, MCP servers, providers,
                      skills, commands
@@ -23,6 +25,8 @@ it while working. The private one is the full record and is only pushed from the
 03-opcoder/          the product: architecture, roadmap, worklog, backlog, releases,
                      self-knowledge
 04-knowledge/        how an agent inside OPcoder reads this repository
+05-playbook/         phone/Termux access, no-gh publishing, skills index, current tasks
+tools/kb             git-only helper: sync, status, log, push, export
 04-memory/           (private repo only) the user's memory files
 ```
 
