@@ -4,11 +4,11 @@ Newest first. Every shipped version has the facts that can be checked again.
 
 ## 2026-11-30 — the system itself published to GitHub
 
-- `abdullah959/opcoder-knowledge` (public) created and pushed: 383 files, 8.6 MB, 32 `SKILL.md`.
+- `abdullah959/opcoder-knowledge` (public) created and pushed: 384 files, 8.6 MB, 32 `SKILL.md`.
   Contains `00-index`, `01-system` (profile, tools, 10 MCP servers, 5 providers, skills, commands),
   `02-process` (rules, build pipeline, memory, publishing, archived plans), `03-opcoder`
   (architecture, roadmap, backlog, worklog, releases, self-knowledge) and `04-knowledge`.
-- `abdullah959/opcoder-brain` (private) created and pushed: 403 files, same tree plus `04-memory`
+- `abdullah959/opcoder-brain` (private) created and pushed: 404 files, same tree plus `04-memory`
   (`USER`, `profile`, `preferences`, `projects`, `lessons`, `MEMORY`, `DIGEST`, `TASKS`,
   `journal/2026-11`, `archive/`).
 - Secret scan run over both trees before the push: one live value found in `TASKS.md` and in
