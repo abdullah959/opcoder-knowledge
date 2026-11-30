@@ -2,6 +2,25 @@
 
 Newest first. Every shipped version has the facts that can be checked again.
 
+## 2026-11-30 — the system itself published to GitHub
+
+- `abdullah959/opcoder-knowledge` (public) created and pushed: 383 files, 8.6 MB, 32 `SKILL.md`.
+  Contains `00-index`, `01-system` (profile, tools, 10 MCP servers, 5 providers, skills, commands),
+  `02-process` (rules, build pipeline, memory, publishing, archived plans), `03-opcoder`
+  (architecture, roadmap, backlog, worklog, releases, self-knowledge) and `04-knowledge`.
+- `abdullah959/opcoder-brain` (private) created and pushed: 403 files, same tree plus `04-memory`
+  (`USER`, `profile`, `preferences`, `projects`, `lessons`, `MEMORY`, `DIGEST`, `TASKS`,
+  `journal/2026-11`, `archive/`).
+- Secret scan run over both trees before the push: one live value found in `TASKS.md` and in
+  `journal/2026-11.md` (an OmniRoute key recorded inside a task title) and replaced with
+  `sk-REDACTED-omniroute-key`. Every other hit was a documentation example.
+- Verified from the remote, not the working tree: public clone works with no credential and has no
+  `04-memory`; private reports `private: true`; the pushed `TASKS.md` contains the redaction marker
+  and none of the original value.
+- Not done yet: the app-side half — `AgentService` cloning the public repo into
+  `/root/.opcoder/knowledge` at start, and the pointer block in the runtime's `AGENTS.md`. That is
+  the first item of 0.3.33, not part of this publication.
+
 ## 2026-11-16 — 0.3.32 shipped
 
 - Source commit `87ee400` on `main` (fixes on top of `a70c9db`).

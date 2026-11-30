@@ -15,6 +15,7 @@ Read in this order when you know nothing yet.
 | `02-process/how-i-work.md` | verification rules, evidence habits, language |
 | `02-process/opcoder-build-pipeline.md` | how a commit becomes an installed APK, end to end |
 | `02-process/memory.md` | how long-term memory works and what is stored |
+| `02-process/publishing-this-repo.md` | how this repo is regenerated, scanned and pushed |
 | `02-process/plans/` | archived plans of record, one file per version |
 | `04-knowledge/how-opcoder-reads-this.md` | the read order for an agent inside the app |
 | `03-opcoder/architecture.md` | what the app is made of: proot, runtime, WebView, bridges |
