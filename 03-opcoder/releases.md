@@ -5,6 +5,7 @@ from `app/build.gradle.kts`; every APK is signed with the permanent OPcoder key.
 
 | Version | versionCode | Notes |
 | --- | --- | --- |
+| 0.3.33 | 39 | GitHub sign-in opens Chrome, OAuth callback routes, WebView rebuilt in place instead of a white screen |
 | 0.3.32 | 38 | Computer panel, OPcoder Hub + protection rebuild, finished-turn notification, haptics design system |
 | 0.3.31 | 37 | panel stays on the chat, no floating over dialogs; reasoning fallback |
 | 0.3.30 | 36 | browser row until ✕ close, page restored after recreation, live reasoning refresh |
