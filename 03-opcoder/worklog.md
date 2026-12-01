@@ -2,6 +2,25 @@
 
 Newest first. Every shipped version has the facts that can be checked again.
 
+## 2026-12-01 — on-device check (phone back on a new LAN IP)
+
+- Termux sshd answers at `192.168.97.59:8022`; the old `192.168.32.13` is gone after the Wi-Fi
+  change and `/root/.phone-target` now holds the new address. Android 15 denies Termux
+  `/proc/net/tcp` and `/Android/data`, so ports had to be probed over HTTP.
+- Installed app: `pm path app.opcoder` → base.apk, 13,026,620 bytes, sha256
+  `7411f29c474ad94e6006d09d674033366decfaeef4a397876df0a2aa02fb843b` — byte-identical to the
+  0.3.33 release asset. The phone runs 0.3.33.
+- **Corrects the sidebar entry above:** the APK still ships the 2.1.0 download layer, but the live
+  runtime is not 2.1.0. `http://127.0.0.1:4096/api/version` (OPcoder's default agent port,
+  `OpCoder.DEFAULT_AGENT_PORT`) answers `openchamberVersion: 2.8.2`, started 10:41Z today. The
+  in-app upgrade was applied, so the 2.6–2.8.2 sidebar features are present on the phone. The real
+  risk is the opposite one: a fresh install or runtime reset lays down 2.1.0 and takes them away.
+- Therefore moving `LayerCatalog.OPENCHAMBER` to a 2.8.x layer, or running the update right after
+  install, outranks the cosmetic items in the 0.3.34 plan. 2.8.2 runs on this rootfs's Node 22.23.2
+  even though the package declares `node >=24.14.0`.
+- Not verified from Termux: the opencode CLI version inside the app runtime and free space of the
+  private 3 GB rootfs.
+
 ## 2026-11-21 — 0.3.33 shipped
 
 - Released from `01e3762` (CI run `44932810547`, success). APK `OPcoder-0.3.33.apk`, 13,026,620
