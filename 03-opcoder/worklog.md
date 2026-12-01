@@ -2,6 +2,31 @@
 
 Newest first. Every shipped version has the facts that can be checked again.
 
+## 2026-12-01 — the sidebar: what upstream shipped, what OPcoder runs
+
+- Read the upstream notes, not a summary of them: OpenChamber `CHANGELOG.md` on `main` and the
+  GitHub releases for `openchamber/openchamber`, plus OpenCode `CHANGELOG.md` for v2.4.3.
+  Sidebar work is the biggest theme of the last six weeks: 2.6.0 (build your own sections, group
+  projects), 2.7.0 (folders in every list, Move to folder on every row), 2.7.1 (Pages section,
+  multi-select In work), 2.8.1 (date headings, hide subagents, pinned/subagent options),
+  2.8.2 (waiting sessions move up and get a mark, collapsed projects show activity, agents file
+  sessions into folders). OpenCode v2.4.3 adds an Automations view reachable from the sidebar.
+- Verified on the machine the agent itself runs on: `/api/version` answers
+  `openchamberVersion 2.8.2`, the CLI is `opencode v2.4.3`, Node is v22.23.2. So every sidebar
+  item above is present there, and 2.8.2 answers on Node 22 even though the package declares
+  `node >=24.14.0` — the declaration is a warning, not an install gate.
+- Verified for the app: the newest release is `v0.3.33` (2026-11-21), asset
+  `OPcoder-0.3.33.apk`, 13,026,620 bytes, sha256
+  `7411f29c474ad94e6006d09d674033366decfaeef4a397876df0a2aa02fb843b`. Its
+  `LayerCatalog.kt` still pins `arm64-v8a-openchamber.7z` from
+  `v2026.10.02-openchamber-2.1.0`, so the chat UI inside OPcoder is 2.1.0 and none of the
+  2.2.0–2.8.2 sidebar work is in the shipped APK.
+- The app is not stuck there: Hub → Check engine versions reads `/api/version`, compares it with
+  `registry.npmjs.org/@openchamber%2fweb/latest` (2.8.2 today), and Upgrade runs
+  `openchamber update` inside the rootfs. What the phone actually runs could not be confirmed —
+  `ssh` to `192.168.32.13:8022` timed out, so treat the phone number as unknown until it is
+  reachable.
+
 ## 2026-11-30 — completeness audit of the copy
 
 - Compared the source skills directory with the published tree file by file: 78 files absent, all
