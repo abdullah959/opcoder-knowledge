@@ -2,6 +2,24 @@
 
 Newest first. Every shipped version has the facts that can be checked again.
 
+## 2026-12-01 — "Skills from MCP servers": what the switch does
+
+- The OpenChamber 2.8.2 Settings → Skills sidebar contains one switch with the label
+  "Skills from MCP servers" and the help text: "Lets connected MCP servers offer skills to agents.
+  A server that offers skills stops adding its own instructions to the prompt. Experimental in
+  OpenCode." (`settings.skills.sidebar.mcpSkills`/`mcpSkillsInfo` in the web bundle).
+- It is not a per-skill bookmark. It writes `experimental.mcp_skills` into the user's
+  `opencode.json` through `PUT /api/config/skill-mcp`; the web code reads the value back from
+  `/api/config` and **reverts the switch if the save fails**. That is why a mark can appear and
+  then unmark itself.
+- Upstream, MCP skills are experimental behind this flag; PR anomalyco/opencode#66731 adds an
+  approval prompt once per skill version (a changed file makes a new hash and asks again), and
+  #65188 adds per-session MCP/skill switches on the new-session page.
+- OPcoder has no `mcp_skills` reference in its own Kotlin: it relies on the web UI and the user
+  config at `/root/.config/opencode/opencode.json`. Why the save fails on the phone is **not
+  verified**: WiFi changed again (local IP 192.168.0.165), no SSH host answered on port 8022 in
+  the local /24. The agent machine's own config has `experimental.mcp_skills: true`.
+
 ## 2026-12-01 — on-device check (phone back on a new LAN IP)
 
 - Termux sshd answers at `192.168.97.59:8022`; the old `192.168.32.13` is gone after the Wi-Fi
