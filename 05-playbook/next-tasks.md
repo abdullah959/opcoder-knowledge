@@ -8,11 +8,20 @@ done until it is verified; move finished items into `03-opcoder/worklog.md`.
 
 | Blocker | How to clear it |
 |---|---|
-| Phone not reachable over SSH (`Connection timed out` to `192.168.32.13:8022`) | user opens Termux, runs `sshd`, reports `ifconfig wlan0`; update `/root/.phone-target` |
+| ~~Phone not reachable over SSH~~ — cleared 2026-12-01 at `192.168.97.59:8022` | Wi-Fi changed again? Re-scan the /24 and update `/root/.phone-target` |
 | Local checkout | at `01e3762`, equal to GitHub `main` on 2026-12-01 — re-check with `git rev-parse HEAD origin/main` |
 | No local Android SDK | not a blocker — every build is GitHub Actions |
 
 ## 0.3.34 — the plan of record
+
+### 0. Stop the fresh-install regression (do this first)
+
+- The phone already runs OpenChamber 2.8.2 because it was upgraded in place, but
+  `LayerCatalog.OPENCHAMBER` still downloads the 2.1.0 layer. Reinstalling or resetting the runtime
+  would silently roll the UI back six weeks.
+- Either point the catalog at a layer built with a 2.8.x `@openchamber/web` (check `goldenduo`
+  releases for a newer openchamber layer), or run `openchamber update` from `InstallerService`
+  after extraction with a clear failure path. Verify 2.8.2 starts on the rootfs's Node 22.23.2.
 
 ### 1. OPcoder reads this repository by itself (highest value)
 
