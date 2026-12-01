@@ -2,6 +2,20 @@
 
 Newest first. Every shipped version has the facts that can be checked again.
 
+## 2026-11-21 — 0.3.33 shipped
+
+- Released from `01e3762` (CI run `44932810547`, success). APK `OPcoder-0.3.33.apk`, 13,026,620
+  bytes, sha256 `7411f29c474ad94e6006d09d674033366decfaeef4a397876df0a2aa02fb843b`, matching the
+  GitHub asset digest. Package `app.opcoder`, versionCode 39 / 0.3.33, minSdk 32, targetSdk 36.
+- Signer certificate SHA-256 is `ef285c479ad9266c632d762b73be2b36a3d59ce6acfdc8ef07831cedf1a9e218`,
+  identical to 0.3.32, so it installs over the previous build without losing app data.
+- What it changed: external sign-in links open Chrome, the `/auth/callback`, `/oauth/callback` and
+  `/callback` routes exist again, `singleTask` brings the browser back to the chat, and a dead
+  WebView renderer is rebuilt in place instead of showing a white screen.
+- What it did **not** include, and still needs 0.3.34: knowledge auto-sync, the accent-colour
+  preference, release notes generated from this worklog, and emoji replaced by line art. The
+  shipped dex still pins the OpenChamber 2.1.0 layer, so the 2.2.0–2.8.2 sidebar work is absent.
+
 ## 2026-12-01 — the sidebar: what upstream shipped, what OPcoder runs
 
 - Read the upstream notes, not a summary of them: OpenChamber `CHANGELOG.md` on `main` and the
