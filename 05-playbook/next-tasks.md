@@ -1,6 +1,7 @@
 # What needs doing now
 
-State as of **2026-11-30**. Last shipped version: **0.3.32** (versionCode 38). Nothing below is
+State as of **2026-12-01**. Last shipped version: **0.3.33** (versionCode 39).
+0.3.33 went out on 21 Nov with the GitHub sign-in work only; the plan below was **not** in it. Nothing below is
 done until it is verified; move finished items into `03-opcoder/worklog.md`.
 
 ## Blocked, check first
@@ -8,10 +9,10 @@ done until it is verified; move finished items into `03-opcoder/worklog.md`.
 | Blocker | How to clear it |
 |---|---|
 | Phone not reachable over SSH (`Connection timed out` to `192.168.32.13:8022`) | user opens Termux, runs `sshd`, reports `ifconfig wlan0`; update `/root/.phone-target` |
-| Local checkout behind `main` | `git -C <repo> fetch && git reset --hard origin/main` before editing |
+| Local checkout | at `01e3762`, equal to GitHub `main` on 2026-12-01 — re-check with `git rev-parse HEAD origin/main` |
 | No local Android SDK | not a blocker — every build is GitHub Actions |
 
-## 0.3.33 — the plan of record
+## 0.3.34 — the plan of record
 
 ### 1. OPcoder reads this repository by itself (highest value)
 
