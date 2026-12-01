@@ -54,7 +54,7 @@ still the chosen colour.
 
 ### 3. Release notes that match the release
 
-The 0.3.32 notes describe haptics only. Generate notes from the worklog section for that version, so
+The 0.3.32 notes described haptics only; 0.3.33 shipped with notes that do describe it. Generate notes from the worklog section for that version, so
 a shipped feature can never be missing from its own announcement.
 
 ### 4. Emoji to line art
@@ -65,8 +65,8 @@ Universal rule: line art, never emoji.
 
 ### 5. Ship it
 
-`versionCode 39` + `versionName 0.3.33` → push → wait for `completed success` → download → sha256
-matches CI → certificate digest unchanged → publish to `opcoder-releases` as `OPcoder-0.3.33.apk` →
+`versionCode 40` + `versionName 0.3.34` → push → wait for `completed success` → download → sha256
+matches CI → certificate digest unchanged → publish to `opcoder-releases` as `OPcoder-0.3.34.apk` →
 verify the feature strings inside the APK.
 
 ## Small, ready, independent
