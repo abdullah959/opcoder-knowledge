@@ -2,6 +2,37 @@
 
 Newest first. Every shipped version has the facts that can be checked again.
 
+## 2026-12-02 — "Skills from MCP servers" root cause: an old engine, not a failed save
+
+Verified end to end on the phone (`192.168.0.167:8022`), app 0.3.33, web UI 2.8.2. This corrects
+the 2026-12-01 entry below, whose "why the save fails" was unverified and turned out to be wrong.
+
+- The save was working all along. `PUT /api/config/skill-mcp {"enabled":true}` answered
+  `{"success":true,"changed":true}`, and the raw `/root/.config/opencode/opencode.json` gained
+  `"experimental": {"mcp_skills": true}`.
+- The failure was on read-back: `/api/config` reported `experimental: null` for that same file.
+  The Skills switch is drawn from `/api/config` (`l.experimental?.mcp_skills === true`), so it
+  rendered unchecked while the file on disk was correct. That is the "mark comes back off".
+- Cause: the engine under the UI was OpenCode **2.2.7**, six weeks behind the **2.8.2** web UI. A
+  byte scan of the whole 253,873,144-byte `/root/.opencode/bin/opencode` found `mcp_skills` and
+  `mcp_events` nowhere (all 31 x 8 MiB ranges fetched, zero hits). A 2.2.7 config serializer does
+  not know the key, so it drops it from the document the API returns.
+- Fix, using the web UI's own upgrade route — no new OPcoder UI and no Kotlin change:
+  `POST /api/opencode/upgrade` answered `{"success":true}` in 38 s. The binary grew to
+  270,060,536 bytes, and the same full scan found `mcp_skills` at offset 121,627,172 and `2.4.3`
+  at 123,541,328.
+- After `POST /api/config/reload` (it drops connections, then recovers), `/api/opencode/version`
+  is 2.4.3 and `/api/config` returns `{"mcp_skills": true}`.
+- Round trip verified both directions: `enabled:false` -> `mcp_skills: false`, `enabled:true` ->
+  `mcp_skills: true`; `/api/config` mirrors each immediately.
+- Browser check on the phone's Settings -> Skills pane (Playwright over the SSH tunnel), after two
+  service restarts (`startedAt 2026-12-02T16:06:59Z` and `2026-12-02T16:25:34Z`): the switch stays
+  `aria-checked="true"`. Screenshot: `screenshots/2026-12-02-phone-skills-mcp-on.png`.
+- The remaining risk is version drift, not the switch: the fix lives in app data (the upgraded
+  engine binary). `LayerCatalog` still ships the OpenChamber 2.1.0 layer and an older engine, so a
+  runtime reset or reinstall rolls both back and breaks the switch again. 0.3.34 item 0 now covers
+  the engine as well as the web UI.
+
 ## 2026-12-01 — "Skills from MCP servers": what the switch does
 
 - The OpenChamber 2.8.2 Settings → Skills sidebar contains one switch with the label

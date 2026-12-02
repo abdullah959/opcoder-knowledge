@@ -1,6 +1,6 @@
 # What needs doing now
 
-State as of **2026-12-01**. Last shipped version: **0.3.33** (versionCode 39).
+State as of **2026-12-02**. Last shipped version: **0.3.33** (versionCode 39).
 0.3.33 went out on 21 Nov with the GitHub sign-in work only; the plan below was **not** in it. Nothing below is
 done until it is verified; move finished items into `03-opcoder/worklog.md`.
 
@@ -8,7 +8,7 @@ done until it is verified; move finished items into `03-opcoder/worklog.md`.
 
 | Blocker | How to clear it |
 |---|---|
-| ~~Phone not reachable over SSH~~ — cleared 2026-12-01 at `192.168.97.59:8022` | Wi-Fi changed again? Re-scan the /24 and update `/root/.phone-target` |
+| Phone SSH | answered at `192.168.0.167:8022` on 2026-12-02; Wi-Fi changes it, so re-probe and update `/root/.phone-target` |
 | Local checkout | at `01e3762`, equal to GitHub `main` on 2026-12-01 — re-check with `git rev-parse HEAD origin/main` |
 | No local Android SDK | not a blocker — every build is GitHub Actions |
 
@@ -19,9 +19,15 @@ done until it is verified; move finished items into `03-opcoder/worklog.md`.
 - The phone already runs OpenChamber 2.8.2 because it was upgraded in place, but
   `LayerCatalog.OPENCHAMBER` still downloads the 2.1.0 layer. Reinstalling or resetting the runtime
   would silently roll the UI back six weeks.
-- Either point the catalog at a layer built with a 2.8.x `@openchamber/web` (check `goldenduo`
-  releases for a newer openchamber layer), or run `openchamber update` from `InstallerService`
-  after extraction with a clear failure path. Verify 2.8.2 starts on the rootfs's Node 22.23.2.
+- The engine drifted the same way: it was OpenCode 2.2.7 under that 2.8.2 UI, which is what made
+  "Skills from MCP servers" uncheck itself (2026-12-02 worklog entry). It was upgraded in place to
+  2.4.3 with `POST /api/opencode/upgrade`; a reset would take it back too.
+- Either point the catalog at a layer built with a 2.8.x `@openchamber/web` and a 2.4.x engine
+  (check `goldenduo` releases for a newer openchamber layer), or run `openchamber update` and the
+  OpenCode upgrade from `InstallerService` after extraction with a clear failure path. Verify 2.8.2
+  starts on the rootfs's Node 22.23.2.
+- Acceptance: reinstall the layers, then `/api/version` is 2.8.x, `/api/opencode/version` is 2.4.x,
+  and the Settings -> Skills switch keeps its mark after a restart.
 
 ### 1. OPcoder reads this repository by itself (highest value)
 
